@@ -1,0 +1,123 @@
+<!DOCTYPE html> 
+
+
+<html>
+    <head>
+        <title>Conditionals</title>
+        <style>
+          body{
+            background-color: lightblue;
+          }
+
+          .title{
+            background-color: yellow;
+          }
+
+          .description{
+            color: green;
+          }
+          button{
+            background-color: bisque;
+            width: 9rem;
+            height: 3rem;
+
+            margin-left: 10px;
+            margin-right: 10px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+
+            font-weight: bolder;
+          }
+          #add3Button{
+            
+          }
+          #add5Button{
+            font-size: large;
+          }
+          #removeButton{
+            color:#7F1101;
+          }
+
+          #valueDisplay{
+            font-size: xx-large;
+          }
+
+          .animated{
+            animation-name: updateValue;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+          }
+
+          @keyframes updateValue{
+            0% {color: red;}
+            25% {color: orange;}
+            50% {color: green;}
+            75% {color: blue;}
+            100% {color: violet;}
+          }
+        </style>
+    </head>
+
+    <body>
+      <h1 class = "title">Math Puzzle</h1>
+      <h2 class = "description">
+        Try to get the number 109
+      </h2>
+
+      <button id = 'add3Button'
+      onclick="
+        updateValue(3);  
+      ">
+
+        add 3
+
+      </button>
+
+      <button id = 'add5Button' onclick = "
+         updateValue(7);
+      ">
+        add 7  
+      </button>
+
+      <button id = 'removeButton', onclick="
+        updateValue(-3);
+      ">
+        subtract 3
+      </button>
+
+      <button onclick = "
+        updateValue(0);
+      ">
+      
+        RESET
+      </button>
+      
+      <h2>
+        Current value: 
+      </h2>
+      <h3 id = "valueDisplay">
+      
+      </h3>
+      <h2 class = "animated" id = "hiddenText">
+          You win!
+      </h2>
+
+      <script>
+        let var1 = 2;
+        hiddenText.hidden = true;
+        function updateValue(value){
+
+          (value === 0) ? (var1 = 0) : (var1 += value);
+          hiddenText.hidden = !(var1 === 109);
+          
+          valueDisplay.textContent = var1;
+
+          var1 === 109 ? valueDisplay.classList.add('animated') : 
+          valueDisplay.classList.remove('animated');
+        }
+
+      </script>
+    </body>
+</html>
+
+

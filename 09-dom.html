@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Learning about Document Object Model
+        </title>
+        <style>
+            body{
+                background-color: purple;
+            }
+
+            .goofyText{
+                position: relative;
+                top: 3vh;     
+            }
+
+            .bigText{
+                font-size: 10vh;
+                font-weight: bold; 
+                
+            }
+            .smallText{
+                font-size: 3vh;
+                font-weight: lighter;
+            }
+
+            .theImages{
+                width: 36vw;
+                height: 45vh;
+                position: relative;
+                top: 10vw;
+                border-style: groove;
+                border-color: brown;
+                border-width: 10ch;
+                border-radius: 40ch;
+            }
+
+            .iFrame{
+                position: absolute;
+                left: 2vw;
+                top: 100vw;
+                width: 75vw;
+                height: 125vh;
+            }
+
+            .array{
+                position: relative;
+                top: 14vw;
+            }
+
+            #theIFrame{
+                width: inherit;
+                height: inherit;
+            }
+
+            
+            #redDead{
+                width: 36vw;
+                height: 45vh;
+                border-radius: 20ch;
+                position: absolute;
+            }
+
+            #text{
+                font-family: "Comic Sans MS", "Comic Sans", cursive, sans-serif;
+            }
+
+            .sillyButton{
+                border-style: groove;
+                cursor: pointer;
+                width: 10vw;
+                height: 4vh;
+                border-radius: 15vh;
+            }
+
+            .arrayButton{
+                border-radius: 15vh;
+                padding: 1vh 2vw;
+                color:white
+            }
+
+
+            #arrayInput{
+                width: 20vw;
+            }
+            #addButton{
+                background-color: green;
+            }
+            #removeButton{
+                background-color:red;
+            }
+            #printButton{
+                background-color:blue;
+            }
+            #arrayValues{
+                color:black;
+                background-color: lightblue;
+                width: 20vw;
+            }
+
+            #move{
+                width: 15vw;
+            }
+
+
+            .gameText{
+                font-family:'Times New Roman', Times, serif;
+                color: limegreen;
+                font-size: 24px;
+            }
+
+            .playRockPaperScissors{
+                position: relative;
+                top: 15vh;
+            }
+            
+
+        </style>
+    </head>
+    <body>
+        <div class = 'progress'>
+            <label for = "progress" style = 
+            "color: white; font-size: 20px">Progress: </label>
+            <input type = "text" id = "progress" name = "progress"
+            placeholder = "Enter progress here: " oninput ="getProgress(this.value)">
+            <progress id = 'progressBar' 
+            value = "0" max = "100">75%</progress>
+        </div>
+
+        <div class = 'goofyText'>
+            <p class = 'bigText' id = 'text'>This is some big bold text</p>
+
+            <button class = 'sillyButton' onclick = "
+                changeTextButton();
+            ">
+            Change Text   
+            </button>
+        </div>
+
+        <div class = 'playRockPaperScissors'>
+            <h2 style = "color: lightblue"> Let's play rock paper scissors!</h2>
+            <button class = 'sillyButton' onclick = "displayMoveInput()">Make a move</button>
+            <input type = "hidden" id = "move" name = "move"
+            placeholder = "Enter move and press enter: " onkeydown = "makeMove(this.value)">
+            <p class = 'gameText' id = 'result'></p>
+            <p class = 'gameText' id = 'bot'></p>
+        </div>
+
+        <div class = 'theImages'>
+            <img src = 'reddydeddy.png' id = 'redDead'>
+        </div>
+
+        <div class = 'iFrame'>
+            <h1 style = "color: gold">This is my previous website!</h1>
+            <iframe id = 'theIFrame' src = http://127.0.0.1:5500/08-objects.html>
+            </iframe>
+        </div>
+
+        <div class = 'array'>
+            <h2 style = "color: lightblue">Array Builder: </h2>
+            <input type = "text" id = "arrayInput" name = "arrayInput" 
+            placeholder = "Type in a value to put in the array">
+            <button class = 'arrayButton' id = 'addButton'
+            onclick = "addToArray(document.querySelector('#arrayInput').value)">Add to array</button>
+            <button class = 'arrayButton' id = 'removeButton'
+            onclick = "removeFromArray(document.querySelector('#arrayInput').value)">Remove from array</button>
+            <button class = 'arrayButton' id = 'printButton'
+            onclick = "printArray()">Print Array</button>
+            <h3 id = "arrayValues"></h3>
+        </div>
+        
+    </body>
+    <script>
+        let timesClicked = 0;
+        let values = [];
+
+        function changeTextButton(){
+            let buttonElement = document.querySelector('.sillyButton');
+            let textElement = document.querySelector('#text');
+            if (buttonElement.innerText === 'Change Text'){
+                buttonElement.innerHTML = 'I like to move it move it';
+                textElement.className = 'smallText';
+                textElement.innerHTML = 'Small Text';
+            }
+            else{
+                buttonElement.innerHTML = 'Change Text';
+                textElement.className = 'bigText';
+                textElement.innerHTML = 'This is some big bold text';
+            }
+        };
+
+        function getProgress(textContent){
+            let progressBar = document.querySelector('#progressBar');
+            if (textContent > progressBar.max){
+                progressBar.max = textContent * 3;
+            }
+            progressBar.value = textContent;
+        }   
+
+        function displayMoveInput(){
+            let inputSpace = document.querySelector('#move');
+            inputSpace.type = "text";
+        }
+
+        function makeMove(playerMove){
+            if (event.key === 'Enter'){
+                let validMoves = ["rock", "paper", "scissors"];
+
+                playerMove = playerMove.toLowerCase();
+
+                //playerMove is 0-2 or -1
+                playerMove = validMoves.indexOf(playerMove);
+                if (playerMove != -1){
+                    let result = document.querySelector('#result');
+                    let bot = document.querySelector('#bot');
+                    
+                    let computerMove = Math.random() * 3;
+                    computerMove = Math.floor(computerMove);
+                    console.log(computerMove);
+                    
+                    let string = "Computer played: " + validMoves[computerMove];
+                    bot.textContent = string.charAt(0).toUpperCase() + 
+                    string.slice(1);
+
+                    
+                    let gameResult = 0;
+
+                    if (!(computerMove === playerMove)){
+                        if (computerMove === playerMove + 1){
+                            gameResult = 1;
+                        }
+                        else if (computerMove + 1 === playerMove){
+                            gameResult = 2;
+                        }
+                        else if (computerMove === 0 && playerMove === 2){
+                            gameResult = 1;
+                        }
+                        else{
+                            gameResult = 2;
+                        }
+                    }
+
+                    result.textContent = (gameResult === 0) ? ("Tie")
+                    : ((gameResult === 1) ? ("You Lose Haha") : "You WIN YAY");
+
+
+                }
+                else{
+                    result.textContent = "Invalid move!";
+                }
+
+            }
+           
+        }
+
+        let message = document.querySelector('#arrayValues');
+        function addToArray(value){
+            message.style.width = "20vw";
+            values.push(value);
+            message.innerText = "Value push successful";
+        }
+        function removeFromArray(value){
+            message.style.width = "20vw";
+            const index = values.findIndex(currValue => currValue === value);
+            if (index != -1){
+                values.splice(index, 1);
+                message.innerText = "Removal successful";
+            }
+            else{
+                 message.innerText = "Value not in array";
+            }
+        }
+
+        function printArray(){
+            console.log(values.length);
+            if (values.length === 0){
+                message.innerText = "Array is empty!";
+            }
+            else{
+                message.style.width = `${values.length * 3}vw`
+                message.innerText = values;
+            }
+
+        }
+
+
+        console.log(window);
+
+    </script>
+
+</html>
