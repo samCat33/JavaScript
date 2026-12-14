@@ -26,44 +26,47 @@ function renderOrderSummary(){
       checkoutProductsHTML += 
 
       `
-      <div class="cart-item-container js-cart-item-product-${product.id}">
-              <div class="delivery-date">
-                Delivery date: ${deliveryDate}
-              </div>
+      <div class="cart-item-container 
+      js-cart-item-container
+      js-cart-item-product-${product.id}">
+        <div class="delivery-date">
+          Delivery date: ${deliveryDate}
+        </div>
 
-              <div class="cart-item-details-grid">
-                <img class="product-image"
-                  src="${product.image}">
+        <div class="cart-item-details-grid">
+          <img class="product-image"
+            src="${product.image}">
 
-                <div class="cart-item-details">
-                  <div class="product-name">
-                    ${product.name}
-                  </div>
-                  <div class="product-price">
-                    $${formatCurrency(product.priceCents)}
-                  </div>
-                  <div class="product-quantity">
-                    <span>
-                      Quantity: <span class="quantity-label">${cartItem.quantity}</span>
-                    </span>
-                    <span class="update-quantity-link link-primary">
-                      Update
-                    </span>
-                    <span class="delete-quantity-link link-primary"
-                    data-id= "${product.id}">
-                      Delete
-                    </span>
-                  </div>
-                </div>
-
-                <div class="delivery-options">
-                  <div class="delivery-options-title">
-                    Choose a delivery option:
-                  </div>
-                  ${generateDeliveryOptionsHTML(product, cartItem)}
-                </div>
-              </div>
+          <div class="cart-item-details">
+            <div class="product-name">
+              ${product.name}
             </div>
+            <div class="product-price">
+              $${formatCurrency(product.priceCents)}
+            </div>
+            <div class="product-quantity js-product-quantity-${product.id}">
+              <span>
+                Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+              </span>
+              <span class="update-quantity-link link-primary">
+                Update
+              </span>
+              <span class="delete-quantity-link link-primary
+              js-delete-link-${product.id}"
+              data-id= "${product.id}">
+                Delete
+              </span>
+            </div>
+          </div>
+
+          <div class="delivery-options">
+            <div class="delivery-options-title">
+              Choose a delivery option:
+            </div>
+            ${generateDeliveryOptionsHTML(product, cartItem)}
+          </div>
+        </div>
+      </div>
       `;
 
   })

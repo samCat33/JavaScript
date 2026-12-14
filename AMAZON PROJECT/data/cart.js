@@ -1,12 +1,20 @@
-export let cart = JSON.parse(localStorage.getItem('cart'));
+export let cart;
 
-if (!cart){
+loadFromStorage();
+
+export function loadFromStorage(){
+  cart = JSON.parse(localStorage.getItem('cart'));
+  
+  //If the cart does not exist in local storage yet
+  if (!cart){
     cart = [{
         productId:"8c9c52b5-5a19-4bcb-a5d1-158a74287c53",
         quantity: 1,
         deliveryOptionId: '2'
     }]
 }
+}
+
 
 
 function saveToStorage(){
@@ -15,8 +23,11 @@ function saveToStorage(){
 
 export function addToCart(productId){
   let matchingItem;
-  cart.forEach( (item) => {if (productId === item.productId)
-    {matchingItem = item}});
+  cart.forEach( (item) => {
+    if (productId === item.productId){
+      matchingItem = item
+    }
+  });
 
   if (matchingItem){
     ++matchingItem.quantity;

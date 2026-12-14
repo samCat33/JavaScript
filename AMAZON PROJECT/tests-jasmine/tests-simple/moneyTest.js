@@ -1,4 +1,4 @@
-import {formatCurrency} from '../scripts/utils/money.js'
+import {formatCurrency} from '../../scripts/utils/money.js'
 
 console.log("start formatCurrency test suite");
 
@@ -47,7 +47,6 @@ console.log((formatCurrency(9000.4) === '90.00') ? 'passed' : 'failed');
 console.log("rounding up works with big dollar values");
 console.log((formatCurrency(9000.5) === '90.01') ? 'passed' : 'failed');
 
-console.log("end formatCurrency test suite");
 
 
 
