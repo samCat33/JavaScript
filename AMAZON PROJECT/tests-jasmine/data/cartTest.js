@@ -1,6 +1,6 @@
 import {addToCart, cart, loadFromStorage} from '../../data/cart.js'
 
-describe('test suite: addToCart', () => {
+describe('test suite: addToCart (not object)', () => {
     it('adds an existing product to cart', () => {
         spyOn(localStorage, 'getItem').and.callFake(() => {
             return JSON.stringify([{
@@ -49,8 +49,6 @@ describe('test suite: addToCart', () => {
         //the localStorage.getItem() function so
         //that cart is refreshed to be empty
         loadFromStorage();
-
-        console.log(localStorage.getItem('cart'));
 
         addToCart('83d4ca15-0f35-48f5-b7a3-1ea210004f2e');
 

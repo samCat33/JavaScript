@@ -1,14 +1,14 @@
-import renderOrderSummary from '../../scripts/checkout/orderSummary.js'
+import {Cart} from '../../data/cart-class.js'
+import {renderOrderSummary} from '../../scripts/checkout/orderSummary.js'
 
-import '../data/cart-class.js'
-
-describe ('Testing render order summary', () => {
+describe ('test suite: Testing render order summary', () => {
 
     const productId1 = "8c9c52b5-5a19-4bcb-a5d1-158a74287c53";
     const productId2 = "e43638ce-6aa0-4b85-b27f-e1d07eb678c6";
-
+    let cart;
     beforeEach(() => {
-        let cart = new Cart('test-cart');
+        const id = crypto.randomUUID();
+        cart = new Cart(id);
 
         document.querySelector('.test-container').innerHTML = 
         `
@@ -20,13 +20,12 @@ describe ('Testing render order summary', () => {
         
         `
 
-        cart.loadFromStorage();
-        cart.renderOrderSummary();
+        renderOrderSummary(cart);
     });
 
     afterEach (() => {
         document.querySelector('.test-container').innerHTML = ``;
-    })
+    });
 
     it('Display the cart', () => {
         
@@ -41,10 +40,10 @@ describe ('Testing render order summary', () => {
         expect(
             document.querySelector(`.js-product-quantity-${productId2}`).innerText
         ).toContain('Quantity: 3');
-    })
+    });
 
     it ('Delete button works', () => {
-
+        console.log(cart);
         document.querySelector(`.js-delete-link-${productId1}`).click();
         expect(
             document.querySelectorAll('.js-cart-item-container').length
@@ -57,12 +56,12 @@ describe ('Testing render order summary', () => {
         ).not.toEqual(null);
 
         expect(
-            cart.length
+            cart.cartItems.length
         ).toEqual(1);
 
         expect(
-            cart[0].productId
+            cart.cartItems[0].productId
         ).toEqual(productId2);
-    })
+    });
 
-})
+});

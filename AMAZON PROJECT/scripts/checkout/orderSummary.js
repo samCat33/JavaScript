@@ -8,8 +8,10 @@ import renderPaymentSummary from './paymentSummary.js'
 const now = dayjs();
 const formatString = "dddd, MMMM DD YYYY"
 
-function renderOrderSummary(cart){
+export function renderOrderSummary(cart){
   let checkoutProductsHTML = '';
+
+  console.log(cart.getLocalStorageKey() + " " + cart.cartItems.length);
 
   cart.cartItems.forEach((cartItem) => {
       const productId = cartItem.productId;
@@ -67,7 +69,6 @@ function renderOrderSummary(cart){
         </div>
       </div>
       `;
-
   })
 
   function generateDeliveryOptionsHTML(product, cartItem){

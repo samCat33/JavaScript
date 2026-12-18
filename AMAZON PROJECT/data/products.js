@@ -33,8 +33,41 @@ class Product{
   getPrice(){
     return `$${formatCurrency(this.priceCents)}`;
   }
+
+  extraInfoHTML(){
+    return ``;
+  }
 }
 
+class Clothing extends Product{
+  sizeChartLink;
+
+  constructor(productDetails){
+    super(productDetails);
+
+    this.sizeChartLink = productDetails.sizeChartLink;
+  }
+
+  extraInfoHTML(){
+    return `
+      <a href = "${this.sizeChartLink}" target = "_blank">
+        Size Chart
+      </a>
+    `;
+  }
+}
+
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleDateString());
+console.log(date.toLocaleTimeString());
+
+
+function func(param1, param2){
+	const added = param1 + param2;
+	console.log(this + " " + param1 + " + " + param2 + " = " + added);
+}
+func.call("Hi!", 1, 3);
 
 
 export const products = [
@@ -81,7 +114,7 @@ export const products = [
       "apparel",
       "mens"
     ],
-    type: "clothing",
+    type: "clothing", //type is a discriminator property
     sizeChartLink: "images/clothing-size-chart.png"
   },
   {
@@ -141,7 +174,9 @@ export const products = [
       "hoodies",
       "sweaters",
       "apparel"
-    ]
+    ],
+    type: "clothing",
+    sizeChartLink:  "images/clothing-size-chart.png"
   },
   {
     id: "77919bbe-0e56-475b-adde-4f24dfed3a04",
@@ -696,7 +731,17 @@ export const products = [
       "mens"
     ]
   }
-].map((productDetails) => {return new Product(productDetails)});
+].map((productDetails) => {
+
+  //The type property is used as a
+  //discriminator property to
+  //distinguish it as a Clothing object
+  if(productDetails.type === "clothing"){
+    return new Clothing(productDetails);
+  }
+
+  return new Product(productDetails)
+});
 
 //This will map each entry in the
 //products array into something that
