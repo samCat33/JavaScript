@@ -57,6 +57,7 @@ class Clothing extends Product{
   }
 }
 
+/*
 const date = new Date();
 console.log(date);
 console.log(date.toLocaleDateString());
@@ -68,7 +69,7 @@ function func(param1, param2){
 	console.log(this + " " + param1 + " + " + param2 + " = " + added);
 }
 func.call("Hi!", 1, 3);
-
+*/
 
 export const products = [
     {
