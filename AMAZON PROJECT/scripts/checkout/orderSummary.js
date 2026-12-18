@@ -1,4 +1,3 @@
-import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js'
 import {deliveryOptions, getDeliveryOption}  from '../../data/deliveryOptions.js'
 import {getProduct} from '../../data/products.js'
 import {formatCurrency} from '../utils/money.js'
@@ -9,10 +8,10 @@ import renderPaymentSummary from './paymentSummary.js'
 const now = dayjs();
 const formatString = "dddd, MMMM DD YYYY"
 
-function renderOrderSummary(){
+function renderOrderSummary(cart){
   let checkoutProductsHTML = '';
 
-  cart.forEach((cartItem) => {
+  cart.cartItems.forEach((cartItem) => {
       const productId = cartItem.productId;
       const deliveryOption = getDeliveryOption(cartItem);
 
@@ -42,7 +41,7 @@ function renderOrderSummary(){
               ${product.name}
             </div>
             <div class="product-price">
-              $${formatCurrency(product.priceCents)}
+              ${product.getPrice()}
             </div>
             <div class="product-quantity js-product-quantity-${product.id}">
               <span>
@@ -119,9 +118,9 @@ function renderOrderSummary(){
               const id = link.dataset.id;
               const container = document.querySelector(`.js-cart-item-product-${id}`);
               
-              removeFromCart(id); 
+              cart.removeFromCart(id); 
               container.remove();
-              renderPaymentSummary();
+              renderPaymentSummary(cart);
         });
       }
   );
@@ -132,9 +131,9 @@ function renderOrderSummary(){
 
       element.addEventListener('click', () =>{
           const {productId, deliveryOptionId} = element.dataset;
-          updateDeliveryOption(productId, deliveryOptionId);
-          renderOrderSummary();
-          renderPaymentSummary();
+          cart.updateDeliveryOption(productId, deliveryOptionId);
+          renderOrderSummary(cart);
+          renderPaymentSummary(cart);
       });
     });
 }

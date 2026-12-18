@@ -1,6 +1,6 @@
 import renderOrderSummary from '../../scripts/checkout/orderSummary.js'
 
-import {loadFromStorage, cart} from '../../data/cart.js'
+import '../data/cart-class.js'
 
 describe ('Testing render order summary', () => {
 
@@ -8,6 +8,8 @@ describe ('Testing render order summary', () => {
     const productId2 = "e43638ce-6aa0-4b85-b27f-e1d07eb678c6";
 
     beforeEach(() => {
+        let cart = new Cart('test-cart');
+
         document.querySelector('.test-container').innerHTML = 
         `
             <div class = 'order-summary'>
@@ -18,28 +20,8 @@ describe ('Testing render order summary', () => {
         
         `
 
-        spyOn(localStorage, 'getItem').and.callFake(() => {
-            return JSON.stringify([
-                {
-
-                    productId: productId1,
-                    quantity: 1,
-                    deliveryOptionId: '2'
-
-                },
-
-                {
-                    productId: productId2,
-                    quantity: 3,
-                    deliveryOptionId:'1'
-                }
-            ]);
-        });
-
-        spyOn(localStorage, 'setItem');
-
-        loadFromStorage();
-        renderOrderSummary();
+        cart.loadFromStorage();
+        cart.renderOrderSummary();
     });
 
     afterEach (() => {
@@ -60,10 +42,6 @@ describe ('Testing render order summary', () => {
             document.querySelector(`.js-product-quantity-${productId2}`).innerText
         ).toContain('Quantity: 3');
     })
-
-
-
-
 
     it ('Delete button works', () => {
 

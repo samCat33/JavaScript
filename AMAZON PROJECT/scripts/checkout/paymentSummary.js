@@ -1,4 +1,3 @@
-import {cart} from "../../data/cart.js"
 import { getDeliveryOption} from "../../data/deliveryOptions.js";
 import { getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
@@ -6,13 +5,13 @@ import { formatCurrency } from "../utils/money.js";
 
 const TAX_PERCENTAGE = 0.1;
 
-function renderPaymentSummary(){
+function renderPaymentSummary(cart){
     let totalPriceCents = 0;
     let priceBeforeTaxesCents = 0;
     let priceBeforeShippingAndTaxesCents = 0;
     let totalDeliveryCost = 0;
 
-    cart.forEach( (item) => {
+    cart.cartItems.forEach( (item) => {
 
         const product = getProduct(item.productId);
 

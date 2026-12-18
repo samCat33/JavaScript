@@ -1,8 +1,5 @@
-import {cart, addToCart} from '../data/cart.js'
+import {cart} from '../data/cart-class.js'
 import {products} from '../data/products.js'
-import {formatCurrency} from './utils/money.js';
-
-import * as cartModule from '../data/cart.js'
 
 let html = '';
 let quantity = 0;
@@ -20,14 +17,14 @@ products.forEach(product => {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${product.rating.stars * 10}.png">
+              src=${product.getStarsUrl()}>
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${formatCurrency(product.priceCents)}
+            ${product.getPrice()}
           </div>
 
           <div class="product-quantity-container">
@@ -67,7 +64,7 @@ grid.innerHTML = html;
 
 function updateCart(){
   quantity = 0;
-  cart.forEach( (item) => {quantity += item.quantity});
+  cart.cartItems.forEach( (item) => {quantity += item.quantity});
   document.querySelector('.cart-quantity').textContent = `${quantity}`;
 }
 
@@ -75,7 +72,7 @@ document.querySelectorAll('.js-add-to-cart').forEach(
   (button) => {
     button.addEventListener('click', () =>  {
       const productId = button.dataset.productId;
-      addToCart(productId);
+      cart.addToCart(productId);
       updateCart();
     });
   });
