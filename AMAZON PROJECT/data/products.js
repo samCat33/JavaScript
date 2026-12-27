@@ -2,10 +2,11 @@ import {formatCurrency} from '../scripts/utils/money.js';
 
 
 export function getProduct(productId){
-  const product = products.find(
-    item => item.id === productId
+  const product = products.find((item) => {
+    if (item.id === productId){
+      return item;
+    }}
   );
-
   return product;
 }
 
@@ -57,6 +58,65 @@ class Clothing extends Product{
   }
 }
 
+export let products = [];
+
+
+//This is the one that is used
+export function loadProductsFetch(){
+  const thePromise = fetch('https://supersimplebackend.dev/products').then((response) => {
+
+    //response.json() is asynchronous as well
+    //so we need to return it, and
+    //then attach another then()
+    return response.json()
+  })
+  
+  //productsData is what is returned by response.json()
+  .then((productsData) => {
+    products = productsData.map((productDetails) => {
+    if(productDetails.type === "clothing"){
+      return new Clothing(productDetails);
+    }
+    return new Product(productDetails);
+    });
+  }).catch((error) => {
+     console.log('Unexpected error in productsFetch(). Please try again later. \n' + error);
+  });
+
+  console.log("Products in products.js: " + products);
+  return thePromise;
+}
+
+
+
+//This is the same as the function above
+//except it does not use fetch
+
+//This is the one that is not used
+export function loadProducts(foo){
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load', () => {
+    products = JSON.parse(xhr.response).map((productDetails) => {
+    if(productDetails.type === "clothing"){
+      return new Clothing(productDetails);
+    }
+    return new Product(productDetails);
+    });
+
+    console.log("products are loading");
+    foo();
+  });
+
+  xhr.addEventListener('error', (error) => {
+    console.log('Unexpected error. Please try again later.');
+    console.log(error);
+  })
+
+  xhr.open('GET', "https://supersimplebackend.dev/products");
+  xhr.send();
+}
+
 /*
 const date = new Date();
 console.log(date);
@@ -71,6 +131,7 @@ function func(param1, param2){
 func.call("Hi!", 1, 3);
 */
 
+/*
 export const products = [
     {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -750,3 +811,4 @@ export const products = [
 //converts each anonymous object in the array
 //into a Product object that has
 //a matching constructor
+*/

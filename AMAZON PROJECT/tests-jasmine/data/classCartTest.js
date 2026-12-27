@@ -12,7 +12,7 @@ describe('test suite: addToCart (object)', () => {
 
         spyOn(localStorage, 'setItem');
 
-        cart.addToCart('8c9c52b5-5a19-4bcb-a5d1-158a74287c53');
+        cart.addToCart('8c9c52b5-5a19-4bcb-a5d1-158a74287c53', 1);
 
         expect(cart.cartItems.length).toEqual(2);
 
@@ -27,7 +27,7 @@ describe('test suite: addToCart (object)', () => {
         
         spyOn(localStorage, 'setItem');
 
-        cart.addToCart('83d4ca15-0f35-48f5-b7a3-1ea210004f2e');
+        cart.addToCart('83d4ca15-0f35-48f5-b7a3-1ea210004f2e', 1);
 
         expect(cart.cartItems.length).toEqual(3);
 

@@ -1,6 +1,7 @@
 import {deliveryOptions, getDeliveryOption}  from '../../data/deliveryOptions.js'
 import {getProduct} from '../../data/products.js'
 import {formatCurrency} from '../utils/money.js'
+import {cart} from '../../data/cart-class.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'
 import renderPaymentSummary from './paymentSummary.js'
 
@@ -8,10 +9,8 @@ import renderPaymentSummary from './paymentSummary.js'
 const now = dayjs();
 const formatString = "dddd, MMMM DD YYYY"
 
-export function renderOrderSummary(cart){
+export function renderOrderSummary(){
   let checkoutProductsHTML = '';
-
-  console.log(cart.getLocalStorageKey() + " " + cart.cartItems.length);
 
   cart.cartItems.forEach((cartItem) => {
       const productId = cartItem.productId;
@@ -21,7 +20,6 @@ export function renderOrderSummary(cart){
       .format(formatString);
 
       let product;
-      
       product = getProduct(productId);
 
       checkoutProductsHTML += 

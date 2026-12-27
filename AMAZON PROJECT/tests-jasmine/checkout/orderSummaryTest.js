@@ -1,7 +1,21 @@
 import {Cart} from '../../data/cart-class.js'
 import {renderOrderSummary} from '../../scripts/checkout/orderSummary.js'
+import {loadProducts, loadProductsFetch} from '../../data/products.js';
 
 describe ('test suite: Testing render order summary', () => {
+
+    //Before all the test start, we need to load the products first
+    //done is provided as a parameter and is run by loadProducts()
+    //as a callback when all the products have finished loading.
+
+    //done() is a Jasmine built-in function that can be used
+    //to stall code below the code using it until the code using
+    //it is completed
+    beforeAll((done) => {
+        loadProductsFetch().then(() => {
+            done();
+        })
+    })
 
     const productId1 = "8c9c52b5-5a19-4bcb-a5d1-158a74287c53";
     const productId2 = "e43638ce-6aa0-4b85-b27f-e1d07eb678c6";
